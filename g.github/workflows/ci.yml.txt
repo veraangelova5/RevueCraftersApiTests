@@ -1,32 +1,19 @@
 
 name: Revue Crafters API Tests
 
-on:
-  push:
-    branches:
-      - main
+on: [push]
 
 jobs:
-  build-and-test:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
 
-      - name: Restore dependencies
-        run: dotnet restore
-
-      - name: Build solution
-        run: dotnet build --no-restore
-
-      - name: Run tests
-        run: dotnet test --no-build --verbosity normal
-        env:
-          REVUE_EMAIL: ${{ secrets.REVUE_EMAIL }}
-          REVUE_PASSWORD: ${{ secrets.REVUE_PASSWORD }}
+      - run: dotnet restore
+      - run: dotnet build --no-restore
+      - run: dotnet test --no-build
